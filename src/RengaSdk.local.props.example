@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Rename to RengaSdk.local.props and edit if SDK is outside the solution. -->
+    <RengaSdk>C:\SDK\RengaSDK</RengaSdk>
+    <!-- Optional exact file overrides if there are duplicate SDK versions:
+    <RengaTlb>C:\SDK\RengaSDK\tlb\RengaCOMAPI.tlb</RengaTlb>
+    <RengaUtility>C:\SDK\RengaSDK\Net\Renga.NET8.PluginUtility.dll</RengaUtility>
+    -->
+  </PropertyGroup>
+</Project>

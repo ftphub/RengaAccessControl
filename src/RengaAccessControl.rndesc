@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RengaPlugin>
+  <Name>Renga Access Control RC</Name>
+  <Version>0.1.2.0</Version>
+  <Copyright>kartashov_ma</Copyright>
+  <RequiredAPIVersion>2.51</RequiredAPIVersion>
+  <PluginFilename>RengaAccessControl.dll</PluginFilename>
+  <Vendor>kartashov_ma</Vendor>
+  <PluginType>Net8</PluginType>
+</RengaPlugin>

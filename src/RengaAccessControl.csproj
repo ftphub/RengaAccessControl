@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>RengaAccessControl</AssemblyName>
+    <RootNamespace>RengaAccessControl</RootNamespace>
+    <Version>0.1.2</Version>
+    <Authors>kartashov_ma</Authors>
+    <Company>kartashov_ma</Company>
+    <Copyright>Copyright © 2026 kartashov_ma</Copyright>
+    <Product>Renga Access Control</Product>
+    <Description>Renga Access Control — kartashov_ma (pilot)</Description>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <OutputPath>$(MSBuildProjectDirectory)\..\_build\$(Configuration)\RengaAccessControl\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <RengaSdk Condition="'$(RengaSdk)' == ''">$(MSBuildProjectDirectory)\..\sdk</RengaSdk>
+  </PropertyGroup>
+  <!-- Optional explicit override: src/RengaSdk.local.props. -->
+  <Import Project="RengaSdk.local.props" Condition="Exists('RengaSdk.local.props')" />
+  <ItemGroup>
+    <_SdkTlb Include="$(RengaSdk)\**\RengaCOMAPI.tlb" />
+    <_SdkUtility Include="$(RengaSdk)\**\Renga.NET8.PluginUtility.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMFileReference Include="@(_SdkTlb)" Condition="'$(RengaTlb)' == ''">
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <WrapperTool>tlbimp</WrapperTool>
+    </COMFileReference>
+    <COMFileReference Include="$(RengaTlb)" Condition="'$(RengaTlb)' != '' and Exists('$(RengaTlb)')">
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+      <WrapperTool>tlbimp</WrapperTool>
+    </COMFileReference>
+    <Reference Include="@(_SdkUtility)" Condition="'$(RengaUtility)' == ''">
+      <HintPath>%(FullPath)</HintPath>
+      <Private>true</Private>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Renga.NET8.PluginUtility" Condition="'$(RengaUtility)' != '' and Exists('$(RengaUtility)')">
+      <HintPath>$(RengaUtility)</HintPath>
+      <Private>true</Private>
+      <EmbedInteropTypes>false</EmbedInteropTypes>
+    </Reference>
+    <None Update="RengaAccessControl.rndesc" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\RAC.config.example.json" Link="RAC.config.example.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="shield.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="diagnostics.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="ui-*.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckSdk" BeforeTargets="PrepareForBuild;ResolveComReferences" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Message Importance="high" Text="RAC SDK root: $(RengaSdk)" />
+    <Error Condition="('$(RengaTlb)' == '' and '@(_SdkTlb->Count())' != '1') or ('$(RengaTlb)' != '' and !Exists('$(RengaTlb)'))" Text="RAC SDK: expected exactly one RengaCOMAPI.tlb under $(RengaSdk). Found @(_SdkTlb->Count()). Extract SDK or set RengaTlb in src/RengaSdk.local.props." />
+    <Error Condition="('$(RengaUtility)' == '' and '@(_SdkUtility->Count())' != '1') or ('$(RengaUtility)' != '' and !Exists('$(RengaUtility)'))" Text="RAC SDK: expected exactly one Renga.NET8.PluginUtility.dll under $(RengaSdk). Found @(_SdkUtility->Count()). Extract SDK or set RengaUtility in src/RengaSdk.local.props." />
+    <Message Importance="high" Text="RAC TLB: $(RengaTlb) @(_SdkTlb); utility: $(RengaUtility) @(_SdkUtility)" />
+  </Target>
+</Project>

@@ -1,0 +1,22 @@
+# Build / local settings
+.vs/
+**/bin/
+**/obj/
+_build/
+*.user
+*.suo
+*.pdb
+*.dll
+*.tlb
+*.cache
+*.log
+*.zip
+*.rar
+/sdk/*
+!/sdk/README.md
+RengaSdk.local.props
+RAC.config.json
+**/policies/
+**/requests/
+**/Reports/
+setup/TwoUsers/

@@ -1,0 +1,1 @@
+Из корня архива: `dotnet run --project tests/RacPolicy.Tests.csproj -c Release`. Требуется .NET 8 SDK. Проверяется общий C# код модели прав без Windows и Renga; эти тесты подготовлены, но не запускались в текущем окружении.
